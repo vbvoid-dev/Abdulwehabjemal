@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Name | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f8fafc;--card:#fff;--ink:#0f172a;--line:#cbd5e1;--accent:#4f46e5}
+:root[data-theme=dark]{color-scheme:dark;--bg:#020617;--card:#0f172a;--ink:#f1f5f9;--line:#334155;--accent:#818cf8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Plus Jakarta Sans',Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav,section,footer{max-width:1000px;margin:auto;padding:12px 20px}
+nav,#links,.row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+nav b{margin-right:auto}
+section{padding-block:56px}
+h1{font-size:clamp(2.6rem,9vw,4.8rem);line-height:1.1;margin:0}
+h2{font-size:1.9rem;margin:0 0 20px}
+button,.btn{font:inherit;font-weight:600;cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:8px 16px;background:var(--card);color:var(--ink)}
+.main,button[aria-pressed=true]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+#menu{display:none}
+.hero{display:flex;gap:32px;align-items:center;justify-content:space-between;animation:up .6s}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+.photo{width:210px;height:210px;flex:none;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;object-fit:cover}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+article img,.thumb{width:100%;aspect-ratio:16/9;object-fit:cover;display:grid;place-items:center;background:var(--line)}
+article div.body{padding:16px}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:4px 14px;margin:0 6px 8px 0}
+.badge:hover,#links a:hover{color:var(--accent);border-color:var(--accent)}
+form{max-width:520px}
+label{display:block;font-weight:600;margin-bottom:12px}
+input,textarea{display:block;width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+small{color:#ef4444}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite;margin-right:8px}
+@keyframes spin{to{transform:rotate(360deg)}}
+#toast{position:fixed;bottom:16px;right:16px;max-width:300px;padding:14px;border-radius:8px;background:#047857;color:#fff}
+#toast.bad{background:#b91c1c}
+[hidden]{display:none!important}
+footer{text-align:center}
+footer .row{justify-content:center}
+@media (max-width:720px){
+ #menu{display:block}
+ #links{display:none;width:100%;flex-direction:column}
+ #links.open{display:flex}
+ .hero{flex-direction:column-reverse}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero{animation:none}}
+</style>
+</head>
+<body>
+<header><nav>
+ <b>Your Name</b>
+ <button id="theme" aria-label="Toggle dark mode">◐</button>
+ <button id="menu" aria-label="Menu" aria-expanded="false">☰</button>
+ <div id="links"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a></div>
+</nav></header>
+
+<section class="hero">
+ <div>
+  <h1>Your Name</h1>
+  <p><b>Drafting Student &amp; Designer</b></p>
+  <p>I turn ideas into clear, accurate drawings and simple digital projects.</p>
+  <div class="row"><a class="btn main" href="#projects">View Projects</a><a class="btn" href="#contact">Contact Me</a></div>
+ </div>
+ <!-- Your photo: replace this line with <img class="photo" src="photo.jpg" alt="Your Name"> -->
+ <div class="photo">Your photo</div>
+</section>
+
+<section id="about"><h2>About</h2><p>Write a short story about why you chose drafting and what you want to do next.</p></section>
+
+<section id="skills"><h2>Skills</h2>
+ <h3>Languages</h3><span class="badge">HTML</span><span class="badge">CSS</span>
+ <h3>Frameworks</h3><span class="badge">React</span><span class="badge">Tailwind CSS</span>
+ <h3>Tools</h3><span class="badge">AutoCAD</span><span class="badge">Revit</span><span class="badge">SketchUp</span>
+</section>
+
+<section id="projects"><h2>Projects</h2>
+ <p class="row" id="tabs"></p>
+ <div class="grid" id="list"></div>
+ <p id="none" hidden>No projects in this category yet.</p>
+</section>
+
+<section id="education"><h2>Education</h2>
+ <p><b>Your University</b><br>Your Degree in Drafting<br>Expected graduation: Year</p>
+ <p><b>Coursework:</b> Technical Drawing, CAD, Building Construction</p>
+ <p><b>Achievements and clubs:</b> Your achievement, your club</p>
+</section>
+
+<section id="contact"><h2>Contact</h2>
+ <form id="form" novalidate>
+  <label>Name<input name="name" maxlength="80"><small></small></label>
+  <label>Email<input name="email" type="email" maxlength="120"><small></small></label>
+  <label>Message<textarea name="message" rows="5" maxlength="2000"></textarea><small></small></label>
+  <button class="main" id="send">Send message</button>
+ </form>
+</section>
+
+<footer><div class="row"><a href="https://github.com/your-username">GitHub</a><a href="https://www.linkedin.com/in/your-username">LinkedIn</a><a href="mailto:you@example.com">Email</a></div><p>© 2026 Your Name</p></footer>
+<div id="toast" role="status" hidden></div>
+
+<script>
+// ===== EDIT HERE =====
+const EMAIL = "you@example.com";
+const FORM_URL = ""; // paste your formspree.io form link here
+const projects = [
+ {title:"Project 1", type:"Web", text:"What you made and why.", tags:"HTML, CSS", image:"", demo:"#", code:"https://github.com/your-username"},
+ {title:"Project 2", type:"Mobile", text:"What you made and why.", tags:"Design", image:"", demo:"#", code:"https://github.com/your-username"},
+ {title:"Project 3", type:"AI/Data", text:"What you made and why.", tags:"Data", image:"", demo:"#", code:"https://github.com/your-username"}
+];
+// =====================
+const $ = id => document.getElementById(id);
+const root = document.documentElement;
+let saved;
+try { saved = localStorage.getItem("theme"); } catch {}
+root.dataset.theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+$("theme").onclick = () => {
+ root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+ try { localStorage.setItem("theme", root.dataset.theme); } catch {}
+};
+const openMenu = open => { $("links").classList.toggle("open", open); $("menu").setAttribute("aria-expanded", open); };
+$("menu").onclick = () => openMenu(!$("links").classList.contains("open"));
+$("links").onclick = () => openMenu(false);
+
+function show(filter) {
+ const items = projects.filter(p => filter === "All" || p.type === filter);
+ $("list").innerHTML = items.map(p => `<article>${p.image ? `<img src="${p.image}" alt="${p.title}">` : '<div class="thumb">Image</div>'}
+  <div class="body"><h3>${p.title}</h3><p>${p.text}</p><p><small style="color:var(--accent)">${p.tags}</small></p>
+  <div class="row"><a href="${p.demo}">Live Demo</a><a href="${p.code}">GitHub</a></div></div></article>`).join("");
+ $("none").hidden = items.length > 0;
+ for (const b of $("tabs").children) b.setAttribute("aria-pressed", b.textContent === filter);
+}
+for (const name of ["All","Web","Mobile","AI/Data"]) {
+ const b = document.createElement("button");
+ b.textContent = name;
+ b.onclick = () => show(name);
+ $("tabs").append(b);
+}
+show("All");
+
+const form = $("form");
+const rules = {
+ name: v => v.length < 2 ? "Enter your name" : "",
+ email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? "" : "Enter a valid email",
+ message: v => v.length < 10 ? "Write at least 10 characters" : ""
+};
+function check(field) {
+ const error = rules[field.name](field.value.trim());
+ field.nextElementSibling.textContent = error;
+ field.setAttribute("aria-invalid", !!error);
+ return !error;
+}
+form.oninput = e => check(e.target);
+let timer;
+function toast(text, bad) {
+ $("toast").textContent = text;
+ $("toast").className = bad ? "bad" : "";
+ $("toast").hidden = false;
+ clearTimeout(timer);
+ timer = setTimeout(() => $("toast").hidden = true, 5000);
+}
+form.onsubmit = async e => {
+ e.preventDefault();
+ const ok = [...form.querySelectorAll("input,textarea")].map(check).every(Boolean);
+ if (!ok) return;
+ const data = new FormData(form);
+ if (!FORM_URL) {
+  location.href = `mailto:${EMAIL}?subject=${encodeURIComponent("Message from " + data.get("name"))}&body=${encodeURIComponent(data.get("message") + "\n\nReply to: " + data.get("email"))}`;
+  return toast("Opening your email app. Press send there.");
+ }
+ $("send").disabled = true;
+ $("send").innerHTML = '<span class="spin"></span>Sending';
+ try {
+  const res = await fetch(FORM_URL, {method:"POST", body:data, headers:{Accept:"application/json"}});
+  if (!res.ok) throw new Error();
+  form.reset();
+  toast("Message sent. Thank you!");
+ } catch {
+  toast("Could not send. Please try again or email me.", true);
+ } finally {
+  $("send").disabled = false;
+  $("send").textContent = "Send message";
+ }
+};
+</script>
+</body>
+</html>
